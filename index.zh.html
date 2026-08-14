@@ -97,7 +97,12 @@
 
 <section id="proof">
   <h2><span class="num">01</span>访问凭证</h2>
-  <p class="lead">以下截图均拍摄于 2026 年 8 月 14 日：配置中的模型、Z.ai 官方后台对 GLM-5.3 的 token 计费、以及真实使用会话。点击可查看大图。</p>
+  <p class="lead">以下截图均拍摄于 2026 年 8 月 14 日：changelog 中的官方公告、配置中的模型、Z.ai 官方后台对 GLM-5.3 的 token 计费、以及真实使用会话。点击可查看大图。</p>
+
+  <figure>
+    <a href="shot-8.png" target="_blank"><img src="shot-8.png" alt="ZCode v3.7.7 changelog：全新旗舰模型 GLM-5.3 现已可用" loading="lazy"></a>
+    <figcaption><b>一切的起点。</b> ZCode v3.7.7 changelog（2026 年 8 月 14 日）：「The brand-new flagship model GLM-5.3 is now available!」 官方在线 changelog：<a href="https://zcode.z.ai/changelog" target="_blank" rel="noopener">zcode.z.ai/changelog</a> — 网站本身的标题就是「GLM-5.3 Coding Agent」。</figcaption>
+  </figure>
 
   <figure>
     <a href="shot-6.jpg" target="_blank"><img src="shot-6.jpg" alt="模型设置：GLM-5.3 出现在 Z.ai 提供商列表中，紧邻 GLM-5.2" loading="lazy"></a>
@@ -139,7 +144,7 @@
   <h2><span class="num">02</span>速览事实</h2>
   <table>
     <tr><th>问题</th><th>回答</th><th>状态</th></tr>
-    <tr><td>Z.ai 有官方发布吗？</td><td>没有。Z.ai release notes 最新是 GLM-4.7，博客最新旗舰是 GLM-5.2。</td><td><span class="y">已核实</span></td></tr>
+    <tr><td>Z.ai 有官方发布吗？</td><td>没有博客文章和 model card（Z.ai 博客最新是 GLM-5.2）。但 ZCode 官网已经自称 <a href="https://zcode.z.ai/" target="_blank" rel="noopener">「GLM-5.3 官方 Harness」</a>，且 v3.7.7 changelog 宣布模型可用。</td><td><span class="y">已核实</span></td></tr>
     <tr><td>有泄露消息吗？</td><td>有：模型名出现在 Bing 搜索索引中；8 月 3 日文档泄露（智谱股价 +8%）。</td><td><span class="y">公开信息</span></td></tr>
     <tr><td>模型真的能用吗？</td><td>能 — 通过 GLM Coding Plan：计费真实扣 token，缓存与输出分别计量（见上方截图）。</td><td><span class="y">本人验证</span></td></tr>
     <tr><td>公开定价？</td><td>价目表中没有（GLM-5.2 和 GLM-5-Turbo 有公开价格，5.3 没有）。</td><td><span class="u">观察</span></td></tr>
@@ -181,8 +186,8 @@
   <h2><span class="num">05</span>我怎么拿到访问权限的（最有意思的部分）</h2>
   <p class="lead">模型不是自己出现的：我在工具的 changelog 里发现了 GLM-5.3 — 然后手动把它加进了配置。它就这么跑起来了。</p>
   <div class="card">
-    <h3>第 1 步：changelog 里的 GLM-5.3</h3>
-    <p>我使用的工具的 changelog 中出现了 GLM-5.3 — 比任何官方发布都早。</p>
+    <h3>第 1 步：ZCode changelog 里的 GLM-5.3</h3>
+    <p>2026 年 8 月 14 日，ZCode v3.7.7 changelog 宣布：「The brand-new flagship model GLM-5.3 is now available!」（见「访问凭证」第 1 张截图）。ZCode 是 Z.ai 的官方客户端：官网 <a href="https://zcode.z.ai/" target="_blank" rel="noopener">zcode.z.ai</a> 直接自称「GLM-5.3 官方 Harness」，changelog 地址为 <a href="https://zcode.z.ai/changelog" target="_blank" rel="noopener">zcode.z.ai/changelog</a>。也就是说，ZCode 这边已经官方承认了这个模型 — 尽管 Z.ai 的博客和价目表里还没有它。</p>
   </div>
   <div class="card">
     <h3>第 2 步：手动添加模型</h3>
@@ -219,6 +224,7 @@
   <h2><span class="num">07</span>更新日志</h2>
   <p class="lead">每个新观察都会写进这里并发到 Telegram。这是让人回访和订阅的原因。</p>
   <ul>
+    <li><time>2026-08-14</time> 找到官方来源：ZCode 官网 (zcode.z.ai) 自称「GLM-5.3 官方 Harness」，v3.7.7 changelog 宣布模型可用。changelog 截图与官方链接已加入页面。</li>
     <li><time>2026-08-14</time> 发布截图：GLM-5.3 配置、Z.ai 计费（5.3 消耗 35 万+ token）、实机会话。RU/EN/中文 三语版本上线。</li>
     <li><time>2026-08-14</time> 页面上线：确认访问权限，GLM-5.3 通过 GLM Coding Plan 可用。</li>
   </ul>

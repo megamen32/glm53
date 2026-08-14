@@ -97,7 +97,12 @@
 
 <section id="proof">
   <h2><span class="num">01</span>Доказательства доступа</h2>
-  <p class="lead">Скриншоты от 14 августа 2026: конфиг с моделью, официальный дашборд Z.ai с расходом токенов по GLM-5.3 и живые сессии. Кликни на скриншот, чтобы открыть в полном размере.</p>
+  <p class="lead">Скриншоты от 14 августа 2026: объявление в changelog, конфиг с моделью, официальный дашборд Z.ai с расходом токенов по GLM-5.3 и живые сессии. Кликни на скриншот, чтобы открыть в полном размере.</p>
+
+  <figure>
+    <a href="shot-8.png" target="_blank"><img src="shot-8.png" alt="Changelog ZCode v3.7.7: The brand-new flagship model GLM-5.3 is now available!" loading="lazy"></a>
+    <figcaption><b>С чего всё началось.</b> Changelog ZCode v3.7.7 от 14 августа 2026: «The brand-new flagship model GLM-5.3 is now available!» Официальный changelog в интернете: <a href="https://zcode.z.ai/en/changelog" target="_blank" rel="noopener">zcode.z.ai/changelog</a> — сам сайт озаглавлен «GLM-5.3 Coding Agent».</figcaption>
+  </figure>
 
   <figure>
     <a href="shot-6.jpg" target="_blank"><img src="shot-6.jpg" alt="Настройки моделей: GLM-5.3 в списке провайдера Z.ai рядом с GLM-5.2" loading="lazy"></a>
@@ -139,7 +144,7 @@
   <h2><span class="num">02</span>Быстрые факты</h2>
   <table>
     <tr><th>Вопрос</th><th>Ответ</th><th>Статус</th></tr>
-    <tr><td>Есть ли официальный анонс Z.ai?</td><td>Нет. В release notes Z.ai последняя модель — GLM-4.7, в блоге — GLM-5.2.</td><td><span class="y">Проверено</span></td></tr>
+    <tr><td>Есть ли официальный анонс Z.ai?</td><td>Блог-поста и model card нет (в блоге Z.ai — GLM-5.2). Но официальный сайт ZCode уже называет себя <a href="https://zcode.z.ai/en" target="_blank" rel="noopener">«Official Harness for GLM-5.3»</a>, а changelog v3.7.7 объявляет модель доступной.</td><td><span class="y">Проверено</span></td></tr>
     <tr><td>Существуют ли утечки?</td><td>Да: название засветилось в индексе Bing, 3 августа утекла документация (акции Zhipu +8%).</td><td><span class="y">Публичные данные</span></td></tr>
     <tr><td>Работает ли модель реально?</td><td>Да — через GLM Coding Plan: биллинг списывает токены, кэш и output учитываются отдельно (скриншоты выше).</td><td><span class="y">Проверено мной</span></td></tr>
     <tr><td>Публичная цена?</td><td>Отсутствует в прайсинге (у GLM-5.2 и GLM-5-Turbo — есть, у 5.3 — нет).</td><td><span class="u">Наблюдение</span></td></tr>
@@ -181,8 +186,8 @@
   <h2><span class="num">05</span>Как я получил доступ (главная фишка)</h2>
   <p class="lead">Модель не появилась сама: я увидел GLM-5.3 в changelog инструмента — и добавил её в конфиг руками. И она заработала.</p>
   <div class="card">
-    <h3>Шаг 1. GLM-5.3 в changelog</h3>
-    <p>В changelog инструмента, которым я пользуюсь, промелькнула модель GLM-5.3 — раньше, чем какой-либо официальный анонс.</p>
+    <h3>Шаг 1. GLM-5.3 в changelog ZCode</h3>
+    <p>14 августа 2026 changelog ZCode v3.7.7 объявил: «The brand-new flagship model GLM-5.3 is now available!» (скриншот №1 в разделе «Доказательства»). ZCode — официальный клиент Z.ai: его сайт <a href="https://zcode.z.ai/en" target="_blank" rel="noopener">zcode.z.ai</a> прямо называет себя «Official Harness for GLM-5.3», а changelog лежит по адресу <a href="https://zcode.z.ai/en/changelog" target="_blank" rel="noopener">zcode.z.ai/changelog</a>. То есть со стороны ZCode модель признана официально — при том что в блоге и прайсинге Z.ai её ещё нет.</p>
   </div>
   <div class="card">
     <h3>Шаг 2. Ручное добавление модели</h3>
@@ -219,6 +224,7 @@
   <h2><span class="num">07</span>Журнал обновлений</h2>
   <p class="lead">Каждое новое наблюдение — строчка здесь и пост в Telegram. Это то, за чем возвращаются и подписываются.</p>
   <ul>
+    <li><time>2026-08-14</time> Найден официальный источник: сайт ZCode (zcode.z.ai) называет себя «Official Harness for GLM-5.3», changelog v3.7.7 объявляет модель доступной. Скриншот changelog и официальные ссылки добавлены на страницу.</li>
     <li><time>2026-08-14</time> Опубликованы скриншоты: конфиг с GLM-5.3, биллинг Z.ai (350K+ токенов по 5.3), живые сессии. Открыты RU/EN/中文 версии страницы.</li>
     <li><time>2026-08-14</time> Запуск страницы: подтверждён доступ, GLM-5.3 работает через GLM Coding Plan.</li>
     <!-- Новые пункты добавляй сверху -->
