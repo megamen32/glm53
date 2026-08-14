@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Everything About GLM-5.3 — The World's First Hands-On (Before Official Announcement)</title>
+<meta name="description" content="GLM-5.3 by Z.ai has not been officially announced — yet it already works for me. Proof of access, live tests, comparison with GLM-5.2, Z.ai dashboard screenshots. All updates in Telegram.">
+<link rel="alternate" hreflang="ru" href="index.html">
+<link rel="alternate" hreflang="en" href="index.en.html">
+<link rel="alternate" hreflang="zh" href="index.zh.html">
+<link rel="alternate" hreflang="x-default" href="index.en.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Everything About GLM-5.3 — The World's First Hands-On">
+<meta property="og:description" content="No official announcement yet, but GLM-5.3 already works for me: screenshots, tests, comparison with GLM-5.2.">
+<meta property="og:image" content="shot-6.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --bg:#0b0e14; --card:#131826; --card2:#1a2133; --text:#e6e9f0; --muted:#9aa3b5;
+    --accent:#4f8cff; --accent2:#7c5cff; --ok:#3ecf8e; --warn:#f5b942; --border:#242c42;
+    --tg:#229ED9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  header{padding:56px 0 40px;background:linear-gradient(160deg,#101627 0%,#0b0e14 70%);border-bottom:1px solid var(--border)}
+  .badge{display:inline-block;padding:4px 12px;border-radius:99px;background:rgba(79,140,255,.12);color:var(--accent);border:1px solid rgba(79,140,255,.35);font-size:13px;font-weight:600;margin-bottom:18px}
+  .langs{float:right;display:flex;gap:6px}
+  .langs a{padding:4px 10px;border:1px solid var(--border);border-radius:8px;font-size:12.5px;color:var(--muted);background:var(--card)}
+  .langs a.on{color:var(--text);border-color:var(--accent)}
+  .langs a:hover{text-decoration:none;border-color:var(--accent)}
+  h1{font-size:clamp(30px,5vw,46px);line-height:1.15;letter-spacing:-.02em}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);margin-top:14px;max-width:660px}
+  .updated{color:var(--muted);font-size:13px;margin-top:10px}
+  nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  nav.toc a{padding:6px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--text);background:var(--card)}
+  nav.toc a:hover{border-color:var(--accent);text-decoration:none}
+  section{padding:44px 0;border-bottom:1px solid var(--border)}
+  h2{font-size:26px;letter-spacing:-.01em;margin-bottom:6px}
+  h2 .num{color:var(--accent);font-size:15px;font-weight:700;letter-spacing:.1em;display:block;margin-bottom:6px}
+  .lead{color:var(--muted);margin-bottom:20px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin-bottom:14px}
+  .card h3{font-size:17px;margin-bottom:8px}
+  .todo{border-left:3px dashed var(--warn);padding-left:14px;color:var(--muted);font-size:14px;margin:12px 0}
+  .todo strong{color:var(--warn)}
+  figure{margin:0 0 18px;background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+  figure img{display:block;width:100%;height:auto;cursor:zoom-in}
+  figcaption{padding:12px 16px;font-size:14px;color:var(--muted);border-top:1px solid var(--border)}
+  figcaption b{color:var(--text)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+  td .y{color:var(--ok);font-weight:600} td .u{color:var(--warn);font-weight:600}
+  code{background:var(--card2);border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-size:13.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  details{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:600;font-size:15.5px}
+  details p{color:var(--muted);margin-top:10px}
+  .log ul{list-style:none}
+  .log li{padding:10px 0;border-bottom:1px dashed var(--border)}
+  .log time{color:var(--accent);font-weight:600;font-size:13.5px;margin-right:10px;white-space:nowrap}
+  .cta{background:linear-gradient(135deg,rgba(79,140,255,.14),rgba(124,92,255,.14));border:1px solid rgba(79,140,255,.4);border-radius:16px;padding:28px;text-align:center}
+  .cta .btn{display:inline-block;margin:14px 8px 0;padding:12px 26px;border-radius:10px;background:linear-gradient(90deg,var(--tg),#1b8fd4);color:#fff;font-weight:700}
+  .cta .btn.x{background:linear-gradient(90deg,#1d1d1f,#333);border:1px solid #444}
+  .cta .btn:hover{text-decoration:none;opacity:.92}
+  footer{padding:32px 0 48px;color:var(--muted);font-size:13px}
+  @media (max-width:560px){ section{padding:32px 0} .langs{float:none;display:inline-flex;margin-bottom:14px} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="langs">
+      <a href="index.html">RU</a><a class="on" href="index.en.html">EN</a><a href="index.zh.html">中文</a>
+    </div>
+    <span class="badge">● LIVE — updated as new data arrives</span>
+    <h1>Everything About <span class="grad">GLM-5.3</span> — The World's First Hands-On</h1>
+    <p class="sub">There is still no official announcement, yet the model already works for me. Dated proof of access, live tests, and a comparison with GLM-5.2. All updates go to my Telegram channel.</p>
+    <p class="updated">Updated: <span id="today"></span> · <a href="https://t.me/bezrabotnyi" target="_blank" rel="noopener">t.me/bezrabotnyi</a></p>
+    <nav class="toc">
+      <a href="#proof">Proof</a>
+      <a href="#facts">Quick facts</a>
+      <a href="#bench">Live tests</a>
+      <a href="#vs52">vs GLM-5.2</a>
+      <a href="#how">How I got access</a>
+      <a href="#faq">FAQ</a>
+      <a href="#log">Updates</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section id="proof">
+  <h2><span class="num">01</span>Proof of Access</h2>
+  <p class="lead">Screenshots from August 14, 2026: the model in my config, the official Z.ai dashboard billing GLM-5.3 tokens, and live sessions. Click any screenshot to view it full-size.</p>
+
+  <figure>
+    <a href="shot-6.jpg" target="_blank"><img src="shot-6.jpg" alt="Model settings: GLM-5.3 in the Z.ai provider list next to GLM-5.2" loading="lazy"></a>
+    <figcaption><b>The key evidence.</b> Model settings in my editor: I manually added GLM-5.3 to the Z.ai provider — and it appeared in the list next to the officially existing GLM-5.2, GLM-5-Turbo and glm-4.7-flash. The API accepts this model name for real.</figcaption>
+  </figure>
+
+  <figure>
+    <a href="shot-2.png" target="_blank"><img src="shot-2.png" alt="Z.ai API dashboard: GLM-5.3 — 350.63K tokens" loading="lazy"></a>
+    <figcaption><b>Z.ai dashboard (personal usage):</b> the line “GLM-5.3: 350.63K” — over 350 thousand tokens already billed on a model that “officially doesn’t exist”.</figcaption>
+  </figure>
+
+  <figure>
+    <a href="shot-4.png" target="_blank"><img src="shot-4.png" alt="GLM Coding Plan: GLM-5.3 cache and output usage" loading="lazy"></a>
+    <figcaption><b>GLM Coding Plan:</b> usage broken down by category — GLM-5.3 Cached / Uncached / Output. Not a test row: full token-type accounting, exactly like released models get.</figcaption>
+  </figure>
+
+  <figure>
+    <a href="shot-5.png" target="_blank"><img src="shot-5.png" alt="Z.ai dashboard: daily usage, Total 1.87B" loading="lazy"></a>
+    <figcaption><b>Same dashboard, overview:</b> 1.87B total tokens on the plan, with GLM-5.3 among the active models.</figcaption>
+  </figure>
+
+  <figure>
+    <a href="shot-3.png" target="_blank"><img src="shot-3.png" alt="Editor usage stats: GLM-5.3 present" loading="lazy"></a>
+    <figcaption><b>Editor usage stats:</b> GLM-5.3 among the models I actually use — I work with it, I don’t just “see it in a list”.</figcaption>
+  </figure>
+
+  <figure>
+    <a href="shot-7.png" target="_blank"><img src="shot-7.png" alt="Live coding session with GLM-5.3" loading="lazy"></a>
+    <figcaption><b>A live coding session with GLM-5.3.</b> This very page was built with its help — a model that doesn’t exist yet, writing a website about itself.</figcaption>
+  </figure>
+
+  <figure>
+    <a href="shot-1.png" target="_blank"><img src="shot-1.png" alt="GLM-5.3 runs a web search about its own release" loading="lazy"></a>
+    <figcaption><b>Meta-proof:</b> GLM-5.3 runs the web search “GLM-5.3 z.ai official announcement release” — and only finds articles saying there is no announcement. It learns about itself from leaks, just like the rest of us.</figcaption>
+  </figure>
+</section>
+
+<section id="facts">
+  <h2><span class="num">02</span>Quick Facts</h2>
+  <table>
+    <tr><th>Question</th><th>Answer</th><th>Status</th></tr>
+    <tr><td>Is there an official Z.ai announcement?</td><td>No. Z.ai release notes top out at GLM-4.7; the latest flagship blog post is GLM-5.2.</td><td><span class="y">Verified</span></td></tr>
+    <tr><td>Are there leaks?</td><td>Yes: the name surfaced in Bing’s search index, and documentation leaked on August 3 (Zhipu stock +8%).</td><td><span class="y">Public data</span></td></tr>
+    <tr><td>Does the model actually work?</td><td>Yes — via GLM Coding Plan: billing charges tokens, cache and output are tracked separately (screenshots above).</td><td><span class="y">Verified by me</span></td></tr>
+    <tr><td>Public pricing?</td><td>Absent from the price list (GLM-5.2 and GLM-5-Turbo have published prices; 5.3 does not).</td><td><span class="u">Observation</span></td></tr>
+    <tr><td>Context limit</td><td>The model config carries a large-tier limit (like senior models) — I’m verifying the exact value, will post it in updates.</td><td><span class="u">Being verified</span></td></tr>
+  </table>
+</section>
+
+<section id="bench">
+  <h2><span class="num">03</span>Live Tests</h2>
+  <p class="lead">Only what I ran myself. Every observation comes with the prompt, so you can reproduce it.</p>
+  <div class="card">
+    <h3>Test 1 — coding / agentic task</h3>
+    <p class="todo"><strong>TODO:</strong> describe the task, insert the prompt (in <code>&lt;pre&gt;</code>) and the result. Better/worse than 5.2?</p>
+  </div>
+  <div class="card">
+    <h3>Test 2 — long context</h3>
+    <p class="todo"><strong>TODO:</strong> feed a large file, check detail retention at the end.</p>
+  </div>
+  <div class="card">
+    <h3>Test 3 — generation speed (tokens/s)</h3>
+    <p class="todo"><strong>TODO:</strong> same prompt to 5.2 and 5.3, measure response time. Even a rough measurement is data nobody else has.</p>
+  </div>
+  <p class="todo">Screen recordings of live sessions are captured — I’ll cut them into short clips and post them in the <a href="https://t.me/bezrabotnyi" target="_blank" rel="noopener">Telegram channel</a>.</p>
+</section>
+
+<section id="vs52">
+  <h2><span class="num">04</span>GLM-5.3 vs GLM-5.2</h2>
+  <table>
+    <tr><th></th><th>GLM-5.2</th><th>GLM-5.3</th></tr>
+    <tr><td>Status</td><td>Officially announced</td><td>Silent launch, no announcement</td></tr>
+    <tr><td>Pricing</td><td>Published</td><td><span class="u">Not published</span></td></tr>
+    <tr><td>Code quality</td><td>TODO</td><td>TODO</td></tr>
+    <tr><td>Speed</td><td>TODO</td><td>TODO</td></tr>
+  </table>
+</section>
+
+<section id="how">
+  <h2><span class="num">05</span>How I Got Access (the best part)</h2>
+  <p class="lead">The model didn’t just show up: I spotted GLM-5.3 in my tool’s changelog — and added it to the config by hand. And it worked.</p>
+  <div class="card">
+    <h3>Step 1. GLM-5.3 in the changelog</h3>
+    <p>My tool’s changelog mentioned a GLM-5.3 model — before any official announcement existed.</p>
+  </div>
+  <div class="card">
+    <h3>Step 2. Adding the model manually</h3>
+    <p>I typed the model into the Z.ai provider settings by hand (screenshot #1 in “Proof”). The API accepted it: billing started charging tokens and the model appeared in usage stats.</p>
+  </div>
+  <div class="card">
+    <h3>Step 3. It works</h3>
+    <p>Live coding sessions, web search, agentic scenarios — everything a released model does. See the screenshots above and screen recordings in the Telegram channel.</p>
+  </div>
+  <p class="todo"><strong>Important:</strong> the access is legitimate, via a paid GLM Coding Plan subscription. I have not published Z.ai’s leaked internal documents and will not.</p>
+</section>
+
+<section id="faq">
+  <h2><span class="num">06</span>FAQ</h2>
+  <details>
+    <summary>Is this fake?</summary>
+    <p>The screenshots above were taken on August 14, 2026 and show the Z.ai billing dashboard charging GLM-5.3 tokens. Tokens billed for a “non-existent” model are the most honest receipt — I couldn’t fake rows in someone else’s billing.</p>
+  </details>
+  <details>
+    <summary>When is the official announcement?</summary>
+    <p>Unknown. After the August 3 leak and the 8% stock jump — probably soon. All updates land first in Telegram: <a href="https://t.me/bezrabotnyi" target="_blank" rel="noopener">t.me/bezrabotnyi</a>.</p>
+  </details>
+  <details>
+    <summary>Why is nobody else covering this?</summary>
+    <p>People cover the rumors: the Bing index page, the leaked documentation. A hands-on with live requests and billing — so far only here.</p>
+  </details>
+  <details>
+    <summary>Can I get access too?</summary>
+    <p>I’m checking whether the recipe reproduces on other Coding Plan accounts. The result will be posted in the Telegram channel.</p>
+  </details>
+</section>
+
+<section id="log" class="log">
+  <h2><span class="num">07</span>Update Log</h2>
+  <p class="lead">Every new observation becomes a line here and a post in Telegram. That’s what people come back for and subscribe to.</p>
+  <ul>
+    <li><time>2026-08-14</time> Screenshots published: GLM-5.3 config, Z.ai billing (350K+ tokens on 5.3), live sessions. RU/EN/中文 versions of the page are live.</li>
+    <li><time>2026-08-14</time> Page launched: access confirmed, GLM-5.3 works via GLM Coding Plan.</li>
+  </ul>
+</section>
+
+<section style="border-bottom:none">
+  <div class="cta">
+    <h2 style="margin-bottom:8px">All updates go to Telegram</h2>
+    <p style="color:var(--muted)">The official announcement could drop any day. The first “promised vs what I already saw” breakdown will be in the channel.</p>
+    <a class="btn" href="https://t.me/bezrabotnyi" target="_blank" rel="noopener">Subscribe: t.me/bezrabotnyi</a>
+    <!-- TODO: when you create an X account, uncomment and set your handle:
+    <a class="btn x" href="https://x.com/HANDLE" target="_blank" rel="noopener">Follow on X</a> -->
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    This page is not affiliated with Z.ai / Zhipu AI. All tests were run by the author personally via a paid GLM Coding Plan subscription; leaked internal documents were not and will not be published.
+  </div>
+</footer>
+
+<script>
+  document.getElementById('today').textContent =
+    new Date().toLocaleDateString('en-US',{day:'numeric',month:'long',year:'numeric'});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GLM-5.3 全解析 — 全球首个实测评（官方发布之前）</title>
+<meta name="description" content="Z.ai 尚未官方发布 GLM-5.3，但它已经在我这里跑起来了。访问凭证、实测、与 GLM-5.2 对比、Z.ai 用量后台截图。更新都在 Telegram 频道。">
+<link rel="alternate" hreflang="ru" href="index.html">
+<link rel="alternate" hreflang="en" href="index.en.html">
+<link rel="alternate" hreflang="zh" href="index.zh.html">
+<link rel="alternate" hreflang="x-default" href="index.en.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GLM-5.3 全解析 — 全球首个实测评">
+<meta property="og:description" content="官方还没发布，但 GLM-5.3 已经在我这里跑起来了：截图、实测、与 GLM-5.2 的对比。">
+<meta property="og:image" content="shot-6.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --bg:#0b0e14; --card:#131826; --card2:#1a2133; --text:#e6e9f0; --muted:#9aa3b5;
+    --accent:#4f8cff; --accent2:#7c5cff; --ok:#3ecf8e; --warn:#f5b942; --border:#242c42;
+    --tg:#229ED9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  header{padding:56px 0 40px;background:linear-gradient(160deg,#101627 0%,#0b0e14 70%);border-bottom:1px solid var(--border)}
+  .badge{display:inline-block;padding:4px 12px;border-radius:99px;background:rgba(79,140,255,.12);color:var(--accent);border:1px solid rgba(79,140,255,.35);font-size:13px;font-weight:600;margin-bottom:18px}
+  .langs{float:right;display:flex;gap:6px}
+  .langs a{padding:4px 10px;border:1px solid var(--border);border-radius:8px;font-size:12.5px;color:var(--muted);background:var(--card)}
+  .langs a.on{color:var(--text);border-color:var(--accent)}
+  .langs a:hover{text-decoration:none;border-color:var(--accent)}
+  h1{font-size:clamp(28px,5vw,42px);line-height:1.25;letter-spacing:-.02em}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);margin-top:14px;max-width:660px}
+  .updated{color:var(--muted);font-size:13px;margin-top:10px}
+  nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  nav.toc a{padding:6px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--text);background:var(--card)}
+  nav.toc a:hover{border-color:var(--accent);text-decoration:none}
+  section{padding:44px 0;border-bottom:1px solid var(--border)}
+  h2{font-size:25px;letter-spacing:-.01em;margin-bottom:6px}
+  h2 .num{color:var(--accent);font-size:15px;font-weight:700;letter-spacing:.1em;display:block;margin-bottom:6px}
+  .lead{color:var(--muted);margin-bottom:20px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin-bottom:14px}
+  .card h3{font-size:17px;margin-bottom:8px}
+  .todo{border-left:3px dashed var(--warn);padding-left:14px;color:var(--muted);font-size:14px;margin:12px 0}
+  .todo strong{color:var(--warn)}
+  figure{margin:0 0 18px;background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+  figure img{display:block;width:100%;height:auto;cursor:zoom-in}
+  figcaption{padding:12px 16px;font-size:14px;color:var(--muted);border-top:1px solid var(--border)}
+  figcaption b{color:var(--text)}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+  td .y{color:var(--ok);font-weight:600} td .u{color:var(--warn);font-weight:600}
+  code{background:var(--card2);border:1px solid var(--border);border-radius:6px;padding:1px 7px;font-size:13.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  details{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:600;font-size:15.5px}
+  details p{color:var(--muted);margin-top:10px}
+  .log ul{list-style:none}
+  .log li{padding:10px 0;border-bottom:1px dashed var(--border)}
+  .log time{color:var(--accent);font-weight:600;font-size:13.5px;margin-right:10px;white-space:nowrap}
+  .cta{background:linear-gradient(135deg,rgba(79,140,255,.14),rgba(124,92,255,.14));border:1px solid rgba(79,140,255,.4);border-radius:16px;padding:28px;text-align:center}
+  .cta .btn{display:inline-block;margin:14px 8px 0;padding:12px 26px;border-radius:10px;background:linear-gradient(90deg,var(--tg),#1b8fd4);color:#fff;font-weight:700}
+  .cta .btn.x{background:linear-gradient(90deg,#1d1d1f,#333);border:1px solid #444}
+  .cta .btn:hover{text-decoration:none;opacity:.92}
+  footer{padding:32px 0 48px;color:var(--muted);font-size:13px}
+  @media (max-width:560px){ section{padding:32px 0} .langs{float:none;display:inline-flex;margin-bottom:14px} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="langs">
+      <a href="index.html">RU</a><a href="index.en.html">EN</a><a class="on" href="index.zh.html">中文</a>
+    </div>
+    <span class="badge">● 持续更新中</span>
+    <h1><span class="grad">GLM-5.3</span> 全解析 — 全球首个实测评</h1>
+    <p class="sub">官方尚未发布，但这个模型已经在我这里跑起来了。带日期的访问凭证、实测、与 GLM-5.2 的对比。所有更新都在我的 Telegram 频道。</p>
+    <p class="updated">更新日期：<span id="today"></span> · <a href="https://t.me/bezrabotnyi" target="_blank" rel="noopener">t.me/bezrabotnyi</a></p>
+    <nav class="toc">
+      <a href="#proof">访问凭证</a>
+      <a href="#facts">速览事实</a>
+      <a href="#bench">实测</a>
+      <a href="#vs52">对比 GLM-5.2</a>
+      <a href="#how">我怎么拿到访问权限的</a>
+      <a href="#faq">常见问题</a>
+      <a href="#log">更新日志</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section id="proof">
+  <h2><span class="num">01</span>访问凭证</h2>
+  <p class="lead">以下截图均拍摄于 2026 年 8 月 14 日：配置中的模型、Z.ai 官方后台对 GLM-5.3 的 token 计费、以及真实使用会话。点击可查看大图。</p>
+
+  <figure>
+    <a href="shot-6.jpg" target="_blank"><img src="shot-6.jpg" alt="模型设置：GLM-5.3 出现在 Z.ai 提供商列表中，紧邻 GLM-5.2" loading="lazy"></a>
+    <figcaption><b>关键证据。</b> 编辑器的模型设置：我手动把 GLM-5.3 添加到 Z.ai 提供商 — 它出现在了列表里，紧邻官方已存在的 GLM-5.2、GLM-5-Turbo 和 glm-4.7-flash。API 真实接受这个模型名。</figcaption>
+  </figure>
+
+  <figure>
+    <a href="shot-2.png" target="_blank"><img src="shot-2.png" alt="Z.ai API 后台：GLM-5.3 — 350.63K tokens" loading="lazy"></a>
+    <figcaption><b>Z.ai 后台（个人用量）：</b>「GLM-5.3: 350.63K」— 一个「官方不存在」的模型，已被计费超过 35 万 token。</figcaption>
+  </figure>
+
+  <figure>
+    <a href="shot-4.png" target="_blank"><img src="shot-4.png" alt="GLM Coding Plan：GLM-5.3 的缓存与输出用量" loading="lazy"></a>
+    <figcaption><b>GLM Coding Plan：</b>用量按类别细分 — GLM-5.3 Cached / Uncached / Output。这不是测试占位行，而是和正式发布模型一样的完整 token 分类计量。</figcaption>
+  </figure>
+
+  <figure>
+    <a href="shot-5.png" target="_blank"><img src="shot-5.png" alt="Z.ai 后台：每日用量，Total 1.87B" loading="lazy"></a>
+    <figcaption><b>同一后台总览：</b>套餐总消耗 1.87B token，GLM-5.3 位列活跃模型之中。</figcaption>
+  </figure>
+
+  <figure>
+    <a href="shot-3.png" target="_blank"><img src="shot-3.png" alt="编辑器用量统计中出现 GLM-5.3" loading="lazy"></a>
+    <figcaption><b>编辑器用量统计：</b>GLM-5.3 在我实际使用的模型之列 — 我是真在用它干活，不是只「在列表里见过」。</figcaption>
+  </figure>
+
+  <figure>
+    <a href="shot-7.png" target="_blank"><img src="shot-7.png" alt="与 GLM-5.3 的实时代码会话" loading="lazy"></a>
+    <figcaption><b>GLM-5.3 的实时代码会话。</b> 包括这个页面本身也有它的参与 — 一个尚未发布的模型，正在写关于它自己的网站。</figcaption>
+  </figure>
+
+  <figure>
+    <a href="shot-1.png" target="_blank"><img src="shot-1.png" alt="GLM-5.3 对自己的发布进行网络搜索" loading="lazy"></a>
+    <figcaption><b>元证明：</b>GLM-5.3 执行网络搜索「GLM-5.3 z.ai official announcement release」— 结果只有「尚未发布」的文章。它和我们一样，只能从泄露消息里了解自己。</figcaption>
+  </figure>
+</section>
+
+<section id="facts">
+  <h2><span class="num">02</span>速览事实</h2>
+  <table>
+    <tr><th>问题</th><th>回答</th><th>状态</th></tr>
+    <tr><td>Z.ai 有官方发布吗？</td><td>没有。Z.ai release notes 最新是 GLM-4.7，博客最新旗舰是 GLM-5.2。</td><td><span class="y">已核实</span></td></tr>
+    <tr><td>有泄露消息吗？</td><td>有：模型名出现在 Bing 搜索索引中；8 月 3 日文档泄露（智谱股价 +8%）。</td><td><span class="y">公开信息</span></td></tr>
+    <tr><td>模型真的能用吗？</td><td>能 — 通过 GLM Coding Plan：计费真实扣 token，缓存与输出分别计量（见上方截图）。</td><td><span class="y">本人验证</span></td></tr>
+    <tr><td>公开定价？</td><td>价目表中没有（GLM-5.2 和 GLM-5-Turbo 有公开价格，5.3 没有）。</td><td><span class="u">观察</span></td></tr>
+    <tr><td>上下文上限</td><td>模型配置中带有大上下文级别的上限 — 具体数值核实中，将在更新中公布。</td><td><span class="u">核实中</span></td></tr>
+  </table>
+</section>
+
+<section id="bench">
+  <h2><span class="num">03</span>实测</h2>
+  <p class="lead">只发布我亲自跑过的内容。每个观察都附提示词，你可以复现。</p>
+  <div class="card">
+    <h3>测试 1 — 代码 / 智能体任务</h3>
+    <p class="todo"><strong>TODO:</strong>描述任务、插入提示词（用 <code>&lt;pre&gt;</code>）和结果。比 5.2 好还是差？</p>
+  </div>
+  <div class="card">
+    <h3>测试 2 — 长上下文</h3>
+    <p class="todo"><strong>TODO:</strong>喂入大文件，检查结尾处的细节保持能力。</p>
+  </div>
+  <div class="card">
+    <h3>测试 3 — 生成速度（tokens/s）</h3>
+    <p class="todo"><strong>TODO:</strong>同一提示词分别发给 5.2 和 5.3，测响应时间。哪怕粗略计时，也是别人没有的数据。</p>
+  </div>
+  <p class="todo">实测屏幕录像已录制 — 将剪辑成短视频发布到 <a href="https://t.me/bezrabotnyi" target="_blank" rel="noopener">Telegram 频道</a>。</p>
+</section>
+
+<section id="vs52">
+  <h2><span class="num">04</span>GLM-5.3 对比 GLM-5.2</h2>
+  <table>
+    <tr><th></th><th>GLM-5.2</th><th>GLM-5.3</th></tr>
+    <tr><td>状态</td><td>已官方发布</td><td>静默上线，无发布</td></tr>
+    <tr><td>定价</td><td>已公开</td><td><span class="u">未公开</span></td></tr>
+    <tr><td>代码质量</td><td>TODO</td><td>TODO</td></tr>
+    <tr><td>速度</td><td>TODO</td><td>TODO</td></tr>
+    <tr><td>中文能力</td><td>TODO</td><td>TODO</td></tr>
+  </table>
+</section>
+
+<section id="how">
+  <h2><span class="num">05</span>我怎么拿到访问权限的（最有意思的部分）</h2>
+  <p class="lead">模型不是自己出现的：我在工具的 changelog 里发现了 GLM-5.3 — 然后手动把它加进了配置。它就这么跑起来了。</p>
+  <div class="card">
+    <h3>第 1 步：changelog 里的 GLM-5.3</h3>
+    <p>我使用的工具的 changelog 中出现了 GLM-5.3 — 比任何官方发布都早。</p>
+  </div>
+  <div class="card">
+    <h3>第 2 步：手动添加模型</h3>
+    <p>我手动把模型写入 Z.ai 提供商设置（见「访问凭证」第 1 张截图）。API 接受了它：计费开始扣 token，模型出现在用量统计中。</p>
+  </div>
+  <div class="card">
+    <h3>第 3 步：它真的能用</h3>
+    <p>实时代码会话、网络搜索、智能体场景 — 和正式发布的模型一模一样。见上方截图和 Telegram 频道的屏幕录像。</p>
+  </div>
+  <p class="todo"><strong>重要：</strong>访问是合法的，通过付费的 GLM Coding Plan 订阅。我没有也不会发布 Z.ai 泄露的内部文档。</p>
+</section>
+
+<section id="faq">
+  <h2><span class="num">06</span>常见问题</h2>
+  <details>
+    <summary>这不是伪造的吗？</summary>
+    <p>上方截图拍摄于 2026 年 8 月 14 日，显示 Z.ai 计费后台正在对 GLM-5.3 扣 token。为一个「不存在」的模型计费的 token 是最诚实的凭据 — 我无法伪造别人后台里的计费记录。</p>
+  </details>
+  <details>
+    <summary>官方什么时候发布？</summary>
+    <p>未知。8 月 3 日泄露、股价上涨 8% 之后 — 可能很快。所有更新第一时间发在 Telegram：<a href="https://t.me/bezrabotnyi" target="_blank" rel="noopener">t.me/bezrabotnyi</a>。</p>
+  </details>
+  <details>
+    <summary>为什么没有别人报道这个？</summary>
+    <p>别人报道的是传闻：Bing 索引页、泄露文档。带真实请求和计费的实测 — 目前只有这里。</p>
+  </details>
+  <details>
+    <summary>我自己也能拿到访问权限吗？</summary>
+    <p>我正在验证这个方法在其他 Coding Plan 账号上能否复现。结果会发布在 Telegram 频道。</p>
+  </details>
+</section>
+
+<section id="log" class="log">
+  <h2><span class="num">07</span>更新日志</h2>
+  <p class="lead">每个新观察都会写进这里并发到 Telegram。这是让人回访和订阅的原因。</p>
+  <ul>
+    <li><time>2026-08-14</time> 发布截图：GLM-5.3 配置、Z.ai 计费（5.3 消耗 35 万+ token）、实机会话。RU/EN/中文 三语版本上线。</li>
+    <li><time>2026-08-14</time> 页面上线：确认访问权限，GLM-5.3 通过 GLM Coding Plan 可用。</li>
+  </ul>
+</section>
+
+<section style="border-bottom:none">
+  <div class="cta">
+    <h2 style="margin-bottom:8px">所有更新都在 Telegram</h2>
+    <p style="color:var(--muted)">官方发布随时可能到来。「官方承诺 vs 我已见过的实际表现」的第一手对比将发在频道里。</p>
+    <a class="btn" href="https://t.me/bezrabotnyi" target="_blank" rel="noopener">订阅：t.me/bezrabotnyi</a>
+    <!-- TODO: 注册 X 后取消注释并填入账号名:
+    <a class="btn x" href="https://x.com/HANDLE" target="_blank" rel="noopener">关注 X</a> -->
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    本页面与 Z.ai / 智谱 AI 无关。所有测试均由作者本人通过付费 GLM Coding Plan 订阅完成；未发布、也不会发布泄露的内部文档。
+  </div>
+</footer>
+
+<script>
+  document.getElementById('today').textContent =
+    new Date().toLocaleDateString('zh-CN',{day:'numeric',month:'long',year:'numeric'});
+</script>
+
+</body>
+</html>
